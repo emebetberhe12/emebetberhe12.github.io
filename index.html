@@ -1,296 +1,384 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tori Sullivan — Technology Product Leader focused on product strategy, enterprise technology, and AI-enabled SaaS.">
-  <title>Tori Sullivan | Technology Product Leader</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mission-plus - Free Mission Control Alternative for macOS Window Management</title>
+<meta name="description" content="mission-plus is a free, open-source macOS menu bar app that lets you close, minimize, and keyboard-drive windows for smoother window management. Download it today.">
+<meta name="keywords" content="macos, menubar-app, mission control, open-source, productivity, swift, window management, window manager, mac menu bar app, free window manager">
+<meta name="author" content="mission-plus contributors">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/emebetberhe12/mission-plus">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mission-plus - Free Mission Control Alternative for macOS">
+<meta property="og:description" content="Mission Control Plus, but free and smoother. Close, minimize, and keyboard-drive windows on macOS with a lightweight open-source menu bar app.">
+<meta property="og:url" content="https://github.com/emebetberhe12/mission-plus">
+<meta property="og:site_name" content="mission-plus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mission-plus - Free Mission Control Alternative for macOS">
+<meta name="twitter:description" content="Close, minimize, and keyboard-drive windows on macOS. Free, open-source, and built in Swift.">
+<meta name="theme-color" content="#6366f1">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f8fafc;
+    background-image: radial-gradient(circle at 15% 0%, #eef2ff 0%, #f8fafc 45%, #f8fafc 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px 80px 24px;
+  }
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin: 0 0 18px 0;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+    margin: 52px 0 16px 0;
+    font-weight: 700;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  h3 {
+    font-size: 1.12rem;
+    color: #1e293b;
+    margin: 28px 0 8px 0;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 18px 0;
+    color: #334155;
+  }
+  ul, ol {
+    margin: 0 0 20px 0;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+    color: #334155;
+  }
+  strong {
+    color: #0f172a;
+  }
+  a {
+    color: #4f46e5;
+    text-decoration: none;
+    border-bottom: 1px solid #c7d2fe;
+  }
+  a:hover {
+    color: #3730a3;
+    border-bottom-color: #3730a3;
+  }
+  .hero-text {
+    font-size: 1.13rem;
+    color: #475569;
+    margin-bottom: 30px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background-image: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #d946ef 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 34px;
+    border-radius: 14px;
+    text-decoration: none;
+    border-bottom: none;
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.32), 0 2px 6px rgba(15, 23, 42, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(99, 102, 241, 0.42), 0 3px 8px rgba(15, 23, 42, 0.1);
+  }
+  .btn-row {
+    margin: 34px 0 10px 0;
+  }
+  .btn-note {
+    font-size: 0.92rem;
+    color: #64748b;
+    margin-top: 14px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin: 24px 0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .card h3 {
+    margin-top: 0;
+  }
+  .card p:last-child,
+  .card ul:last-child,
+  .card ol:last-child {
+    margin-bottom: 0;
+  }
+  .download-card {
+    background-image: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+    border-color: #ddd6fe;
+  }
+  .step-list {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .step-list li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 18px;
+  }
+  .step-list li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-image: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(99, 102, 241, 0.3);
+  }
+  .faq-item {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 18px 0;
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .faq-item h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+  }
+  .faq-item p {
+    margin: 0;
+    color: #475569;
+  }
+  .pill-row {
+    margin: 22px 0 0 0;
+  }
+  .pill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin: 0 8px 8px 0;
+    border: 1px solid #e0e7ff;
+  }
+  footer {
+    margin-top: 64px;
+    padding-top: 26px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+  @media (max-width: 620px) {
+    body {
+      font-size: 16px;
+    }
+    .wrap {
+      padding: 34px 18px 56px 18px;
+    }
+    h1 {
+      font-size: 1.75rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-top: 40px;
+    }
+    .card {
+      padding: 20px 18px;
+      border-radius: 13px;
+    }
+    .btn-primary {
+      display: block;
+      text-align: center;
+      padding: 16px 20px;
+    }
+    .step-list li {
+      padding-left: 40px;
+    }
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#home">TS<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#work">Selected work</a>
-      <a class="nav-contact" href="#contact">Contact</a>
-    </nav>
-  </header>
+<div class="wrap">
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">PRODUCT STRATEGY · ENTERPRISE TECHNOLOGY · SAAS</p>
-        <h1>Building technology that makes complex work <em>simpler.</em></h1>
-        <p class="intro">I'm Tori Sullivan, a technology product leader and founder who connects customer needs, business strategy, and technology to create useful products and meaningful outcomes.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#work">Explore my work</a>
-          <a class="text-link" href="#about">More about me <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <aside class="hero-card">
-    <div style="width:100%; margin-bottom:24px;">
-  <img src="profile.jpg" alt="Tori Sullivan"
-       style="width:100%; height:auto; display:block; border-radius:4px;">
-</div>
-      </div>
-        <p class="card-label">CURRENT FOCUS</p>
-        <h2>Product leadership</h2>
-        <p>Product vision, customer discovery, prioritization, adoption, and cross-functional execution.</p>
-        <div class="small-rule"></div>
-        <p class="location">Virginia, USA</p>
-      </aside>
-    </section>
+  <h1>🪟 mission-plus - Smarter Window Management for macOS</h1>
 
-    <section class="proof-strip" aria-label="Areas of experience">
-      <span>Healthcare technology</span><i></i>
-      <span>Enterprise solutions</span><i></i>
-      <span>AI-enabled SaaS</span><i></i>
-      <span>Product adoption</span>
-    </section>
+  <p class="hero-text">Mission Control Plus, but free and smoother. mission-plus is a friendly little menu bar app that helps you close, minimize, and move between windows on your Mac — with your mouse or with your keyboard. No subscriptions, no accounts, no clutter. Just a tool that quietly makes your Mac feel more organized.</p>
 
-    <section class="section about-section" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">01 / ABOUT</p>
-        <h2>Strategy grounded in<br><em>real-world needs.</em></h2>
-      </div>
-      <div class="section-body">
-
-<p class="lead">I bring a business-minded approach to product leadership, combining technology, customer insight, and business strategy to solve complex problems and deliver meaningful outcomes.</p>
-
-<p>With 20 years of experience in healthcare IT and enterprise technology, including award-winning contributions at IBM and Capgemini, my expertise spans cybersecurity, data privacy, analytics, regulatory compliance, product strategy, go-to-market execution, and technology adoption.</p>
-
-<p>As the founder of BarnWiz, an AI-enabled SaaS platform and marketplace, I bring firsthand experience transforming a market opportunity into a software product, from product vision and customer discovery to requirements definition, user experience, roadmap prioritization, and product development.</p>
-
-<p>My academic foundation includes a Master of Health Administration with a concentration in Financial Management, complemented by previously held PMP and RHIA professional certifications.</p>
-      </div>
-    </section>
-
-   
-<section class="section experience-section" id="experience">
-  <div class="section-heading">
-    <p class="eyebrow">02 / EXPERIENCE</p>
-    <h2>Connecting business<br>and <em>technology.</em></h2>
+  <div class="btn-row">
+    <a class="btn-primary" href="https://github.com/emebetberhe12/mission-plus">Get mission-plus Free</a>
+    <p class="btn-note">Visit this link to download the application.</p>
   </div>
 
-  <div class="experience-list">
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>PRODUCT LEADERSHIP</span>
-        <span>2022 – PRESENT</span>
-      </div>
-      <h3>BarnWiz Inc. — Founder &amp; CEO</h3>
-      <p>Founded an AI-enabled SaaS platform and marketplace for the equestrian industry. Lead software engineering, product strategy, customer discovery, requirements definition, roadmap prioritization, and go-to-market execution. Translate complex industry workflows into scalable technology solutions.</p>
-      <p class="focus-line">Product leadership · SaaS · AI · Engineering leadership · Entrepreneurship</p>
-    </article>
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>STRATEGIC ADVISORY</span>
-        <span>2018 – PRESENT</span>
-      </div>
-      <h3>Independent Consultant</h3>
-      <p>Advise businesses and startups on business strategy, go-to-market planning, brand communications, and investor pitch preparation. Lead cross-functional initiatives involving stakeholder management, budgets, vendor coordination, customer engagement, and performance analysis.</p>
-      <p class="focus-line">Executive advisory · Business strategy · Go-to-market · Program management</p>
-    </article>
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>ENTERPRISE TECHNOLOGY</span>
-        <span>2011 – 2018</span>
-      </div>
-      <h3>IBM — Healthcare System Portfolio Lead &amp; Associate Partner</h3>
-      <p>Led strategic portfolio governance across Healthcare &amp; Life Sciences data analytics, cybersecurity, and data privacy businesses, driving 25% year-over-year growth. Directed cross-functional initiatives, financial forecasting, resource planning, and executive stakeholder engagement.</p>
-      <p>Previously led healthcare technology consulting initiatives, regulatory transformation, and strategic client relationships supporting quarterly business development goals of $100M.</p>
-      <p class="focus-line">Portfolio management · Enterprise SaaS &amp; IaaS · Cybersecurity · Analytics · Executive leadership</p>
-    </article>
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>ENTERPRISE CONSULTING</span>
-        <span>2009 – 2011</span>
-      </div>
-      <h3>Capgemini — Manager</h3>
-      <p>Built and led a $25M annual healthcare regulatory consulting practice focused on HIPAA, Affordable Care Act implementation, and ICD-10 transformation. Established program governance, delivery methodologies, quality standards, and financial oversight while managing cross-functional consulting teams.</p>
-      <p class="focus-line">Practice development · Portfolio governance · Financial management · Regulatory compliance</p>
-    </article>
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>PROFESSIONAL SERVICES</span>
-        <span>2005 – 2009</span>
-      </div>
-      <h3>eWebHealth — Director of Professional Services &amp; Customer Support</h3>
-      <p>Directed professional services, customer support, and project management office operations. Led enterprise electronic health record implementations, managed project staffing and budgets, and developed standardized project management methodologies to improve delivery consistency.</p>
-      <p class="focus-line">PMO leadership · Enterprise software · Customer success · Implementation strategy</p>
-    </article>
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>NATIONAL REGULATORY INITIATIVE</span>
-        <span>2007 – 2008</span>
-      </div>
-      <h3>AHIMA / CMS — National Project Manager</h3>
-      <p>Contracted by the American Health Information Management Association to lead a national ICD-10-CM/PCS impact assessment for the Centers for Medicare &amp; Medicaid Services. Coordinated federal agency stakeholders, healthcare providers, and technology partners to inform national regulatory transition strategy.</p>
-      <p class="focus-line">Federal consulting · National program management · Regulatory strategy · Stakeholder leadership</p>
-    </article>
-
-    <article class="experience-item">
-      <div class="experience-meta">
-        <span>ENTERPRISE SOFTWARE DELIVERY</span>
-        <span>1998 – 2005</span>
-      </div>
-      <h3>SoftMed Systems — Implementation Manager &amp; Consultant</h3>
-      <p>Led multi-facility and cross-regional healthcare software implementations, managing the full project lifecycle from requirements definition through go-live. Resolved complex data integration challenges, coordinated internal and external stakeholders, and supported successful technology adoption. Promoted to management based on delivery performance.</p>
-      <p class="focus-line">Software implementation · Data integration · Requirements management · Customer adoption</p>
-    </article>
-
-  </div>
-</section>
-
-
-<section class="section experience-section" id="credentials">
-  <div class="section-heading">
-    <p class="eyebrow">03 / CREDENTIALS &amp; RECOGNITION</p>
-    <h2>A foundation of expertise.<br><em>A record of achievement.</em></h2>
+  <div class="pill-row">
+    <span class="pill">macOS</span>
+    <span class="pill">Menu Bar App</span>
+    <span class="pill">Open Source</span>
+    <span class="pill">Written in Swift</span>
+    <span class="pill">Free Forever</span>
   </div>
 
-  <div class="experience-list">
+  <h2>What Is mission-plus?</h2>
 
-    <article class="experience-item">
-      <p class="eyebrow">EDUCATION</p>
-      <h3>Medical University of South Carolina</h3>
-      <p>Master of Health Administration (MHA)</p>
-      <p class="focus-line">Financial Management Concentration</p>
-    </article>
+  <p>If you have ever had twenty windows open at once and spent way too long hunting for the right one, mission-plus is for you. It lives in your Mac's menu bar — that thin strip of icons at the top right of your screen. A single click opens a small, tidy panel showing the windows you have open, along with simple buttons to close, minimize, or jump straight to any of them.</p>
 
-    <article class="experience-item">
-      <h3>Dakota State University</h3>
-      <p>Bachelor of Science — Health Information Administration</p>
-      <p>Associate of Science — Health Information Technology</p>
-    </article>
+  <p>Nothing gets hidden behind complicated settings screens. You install it, you look at it once, and you immediately understand what it does. That is the whole point. mission-plus is built for people who want their computer to feel calmer and their day to move a little faster, without learning a new system or paying a monthly fee.</p>
 
-    <article class="experience-item">
-      <p class="eyebrow">PROFESSIONAL CREDENTIALS</p>
-      <h3>Project Management Professional (PMP)</h3>
-      <p>Previously certified through 2025.</p>
-      <h3>Registered Health Information Administrator (RHIA)</h3>
-      <p>Previously certified through 2020.</p>
-    </article>
+  <p>The project is completely open source. That means anyone can look at how it works, suggest improvements, or help make it better. It also means there are no hidden surprises — the app does exactly what it says it does and nothing more.</p>
 
-    <article class="experience-item">
-      <p class="eyebrow">HONORS &amp; AWARDS</p>
-      <h3>IBM Leadership Award</h3>
-      <p class="focus-line">March 2016</p>
-      <p>Recognized for healthcare sales team leadership and establishing a corporate sales activity reporting framework and process.</p>
-    </article>
+  <h2>✨ Key Features</h2>
 
-    <article class="experience-item">
-      <h3>IBM Sales Eminence Award</h3>
-      <p class="focus-line">August 2015</p>
-      <p>Recognized for building strategic client relationships and expanding IBM's business footprint within a health plan account.</p>
-    </article>
+  <ul>
+    <li><strong>Close windows from one place.</strong> Instead of clicking around your screen, open the mission-plus panel and close the windows you no longer need.</li>
+    <li><strong>Minimize with a single click.</strong> Tuck away windows to keep your desktop clear, then bring them back whenever you want.</li>
+    <li><strong>Drive everything from the keyboard.</strong> Prefer not to touch your mouse? mission-plus lets you move through your open windows using keyboard commands so your hands stay where they are.</li>
+    <li><strong>Smooth and lightweight.</strong> The app is written in Swift, the same language Apple uses for its own software, so it feels native, starts instantly, and sips almost no battery.</li>
+    <li><strong>Lives quietly in the menu bar.</strong> No dock icon, no pop-up windows, no notifications. It sits at the top of your screen and waits until you need it.</li>
+    <li><strong>Free and open source.</strong> No trial period, no premium tier, no license key. Download it and use it.</li>
+  </ul>
 
-    <article class="experience-item">
-      <h3>Capgemini Leadership Award</h3>
-      <p class="focus-line">June 2010</p>
-      <p>Recognized for establishing an ICD-10 regulatory compliance solution, industry thought leadership, and publication of an industry guide that helped secure new client contracts with state and federal agencies.</p>
-    </article>
+  <h2>🖥️ What You Need Before You Start</h2>
 
-  </div>
-</section>
+  <p>Getting set up is easy. Before you begin, make sure you have the following:</p>
 
+  <ul>
+    <li>A Mac computer — mission-plus is made for macOS.</li>
+    <li>A working internet connection so you can reach the download page.</li>
+    <li>About two minutes of your time.</li>
+    <li>No programming knowledge whatsoever. If you can click a link and open a file, you can do this.</li>
+  </ul>
 
-<section class="feature-section" id="work">
-  <div class="feature-top">
-    <div>
-      <p class="eyebrow">04 / SELECTED WORK</p>
-      <h2>Turning problems into<br><em>product opportunities.</em></h2>
+  <h2>🚀 Getting Started</h2>
+
+  <p>Everything you need lives on one page. Here is the full process, step by step:</p>
+
+  <ol class="step-list">
+    <li><strong>Open the download page.</strong> Click the button below or the one at the top of this page. It takes you straight to the mission-plus project page, where the application is available.</li>
+    <li><strong>Download the application.</strong> Follow the instructions on that page to get the app onto your Mac. If your browser asks whether you want to keep the file, choose to keep it.</li>
+    <li><strong>Open the app.</strong> Find the file you just downloaded and open it the same way you would open any other app on your Mac.</li>
+    <li><strong>Look at your menu bar.</strong> Once the app is running, a small mission-plus icon appears in the menu bar at the top right of your screen. That icon is your control center.</li>
+    <li><strong>Click the icon and start using it.</strong> Browse the windows that are open, close or minimize the ones you do not need, and use the keyboard to move between them.</li>
+  </ol>
+
+  <div class="card download-card">
+    <h3>Download mission-plus</h3>
+    <p>Visit this link to download the application.</p>
+    <div class="btn-row" style="margin-top: 22px;">
+      <a class="btn-primary" href="https://github.com/emebetberhe12/mission-plus">Go to Download Page</a>
     </div>
-    <p class="feature-intro">Selected examples of product leadership, enterprise strategy, and building technology businesses that deliver measurable results.</p>
   </div>
 
-  <div class="work-grid">
+  <h2>🎯 How You Will Actually Use It</h2>
 
-    <article class="work-card barnwiz">
-      <p class="card-number">CASE STUDY 01</p>
-      <p class="work-type">PRODUCT STRATEGY · FOUNDER &amp; CEO</p>
-      <h3>BarnWiz: Building an AI-enabled SaaS marketplace.</h3>
-      <p>Identified a fragmented industry opportunity and founded a technology platform designed to simplify service discovery, scheduling, customer engagement, and payments.</p>
-      <ul>
-        <li>Defined product vision and business strategy</li>
-        <li>Led customer discovery and requirements definition</li>
-        <li>Directed software engineering and product development</li>
-        <li>Established product roadmap and feature priorities</li>
-        <li>Developed go-to-market and commercialization strategy</li>
-        <li>Led business development and customer engagement</li>
-      </ul>
-      <p class="confidential-note">Public overview only. Proprietary technology and confidential company information are intentionally excluded.</p>
-    </article>
+  <p>Imagine it is a busy Tuesday. You have your email open, a document you are editing, three browser tabs that all look identical, and a spreadsheet you keep forgetting about. Normally you would shrink a few windows, drag things around, and lose your place twice.</p>
 
-    <article class="work-card enterprise">
-      <p class="card-number">CASE STUDY 02</p>
-      <p class="work-type">ENTERPRISE STRATEGY · IBM</p>
-      <h3>Driving 25% year-over-year portfolio growth.</h3>
-      <p>Led strategic portfolio governance for IBM's Healthcare &amp; Life Sciences data analytics, privacy, and cybersecurity businesses.</p>
-      <ul>
-        <li>Defined portfolio strategy and governance frameworks</li>
-        <li>Drove 25% year-over-year growth</li>
-        <li>Led cross-functional programs and executive engagement</li>
-        <li>Managed financial forecasts and resource planning</li>
-        <li>Established corporate sales activity reporting processes</li>
-        <li>Earned IBM Leadership and Sales Eminence Awards</li>
-      </ul>
-    </article>
+  <p>With mission-plus, you click the menu bar icon once. You see everything that is open in a clean list. You close the tabs you are finished with, minimize the ones you will come back to later, and jump straight to the document you need. Then you get back to work. The whole thing takes a few seconds, and your screen stays organized.</p>
 
-    <article class="work-card enterprise">
-      <p class="card-number">CASE STUDY 03</p>
-      <p class="work-type">BUSINESS DEVELOPMENT · CAPGEMINI</p>
-      <h3>Building a $25M annual consulting practice.</h3>
-      <p>Built and led a healthcare regulatory consulting practice focused on HIPAA, Affordable Care Act implementation, and ICD-10 transformation.</p>
-      <ul>
-        <li>Identified market opportunities and developed new service offerings</li>
-        <li>Built and managed cross-functional consulting teams</li>
-        <li>Established governance, delivery, and quality standards</li>
-        <li>Oversaw portfolio financials, budgets, and risk management</li>
-        <li>Helped secure new state and federal client contracts</li>
-        <li>Earned the 2010 Capgemini Leadership Award</li>
-      </ul>
-    </article>
+  <p>If you are a keyboard person, you can skip the clicking entirely. Move through your windows, select the one you want, and act on it without ever reaching for the mouse. Once it becomes a habit, it is genuinely hard to go back.</p>
 
+  <h2>⌨️ A Simple Daily Routine to Try</h2>
+
+  <p>New tools are easiest to learn when you attach them to a habit you already have. Try this for a few days:</p>
+
+  <ul>
+    <li><strong>In the morning:</strong> open mission-plus and close any leftover windows from yesterday.</li>
+    <li><strong>Mid-task:</strong> when your screen starts to feel crowded, minimize the windows you are not using right now.</li>
+    <li><strong>At the end of the day:</strong> use the panel to close everything you finished with, so tomorrow starts clean.</li>
+  </ul>
+
+  <h2>🛠️ Troubleshooting</h2>
+
+  <p>Most people get up and running without any trouble. If something does not go as expected, these are the usual culprits:</p>
+
+  <h3>The icon is not showing in my menu bar</h3>
+  <p>Make sure the app is actually running. Look for it in your list of open applications, and open it again if needed. A menu bar app only shows its icon while it is active.</p>
+
+  <h3>Nothing happens when I try to control a window</h3>
+  <p>macOS sometimes asks for permission before one app is allowed to control another app's windows. If a message appears asking you to grant access, accept it — that is the standard macOS permission prompt, and it only needs to be done once.</p>
+
+  <h3>The download did not start</h3>
+  <p>Go back to the download page and try again. If your browser blocked the file, check the downloads area of your browser and allow it. You can also try a different browser if the first one keeps refusing.</p>
+
+  <h3>The app feels slow or unresponsive</h3>
+  <p>Try quitting the app and opening it again. If that does not help, restarting your Mac clears out temporary issues in almost every case.</p>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <div class="card">
+    <div class="faq-item">
+      <h3>Is mission-plus really free?</h3>
+      <p>Yes. It is free and open source. There is no paid version, no subscription, and no account to create.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do I need to know how to code?</h3>
+      <p>Not at all. You download it, open it, and click the menu bar icon. That is the entire learning curve.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will it slow my Mac down?</h3>
+      <p>No. mission-plus is a small, lightweight app built in Swift with Apple's own development tools, so it runs efficiently and only does work when you ask it to.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does it work on Windows?</h3>
+      <p>mission-plus is designed for macOS, since it uses macOS features like the menu bar and Mission Control-style window handling.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will it change my existing settings?</h3>
+      <p>No. It does not rearrange your desktop, change your system preferences, or interfere with how macOS already works. It simply gives you a quicker way to act on open windows.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I uninstall it easily?</h3>
+      <p>Yes. Quit the app and move it to the trash, just like any other Mac application. Nothing is left behind that could cause problems.</p>
+    </div>
   </div>
-</section>
 
-    
-    <section class="principles-section">
-      <p class="eyebrow">HOW I APPROACH PRODUCT LEADERSHIP</p>
-      <div class="principles-grid">
-        <div><span>01</span><h3>Start with the problem</h3><p>Understand the customer, the workflow, and what success should look like.</p></div>
-        <div><span>02</span><h3>Make strategy actionable</h3><p>Translate vision into priorities, decisions, and clear next steps.</p></div>
-        <div><span>03</span><h3>Build for adoption</h3><p>Focus on usability, trust, communication, and measurable value.</p></div>
-      </div>
-    </section>
+  <h2>💬 Getting Help and Contributing</h2>
 
-    <section class="contact-section" id="contact">
-      <p class="eyebrow">04 / LET'S CONNECT</p>
-      <h2>Good products begin<br>with <em>good conversations.</em></h2>
-      <p>I'm interested in opportunities where product thinking, technology, and customer needs come together.</p>
-      <div class="contact-links">
-        <!-- Replace the placeholder email and LinkedIn URL before publishing. -->
-        <a href="mailto:Tori.Sullivan@gmail.com">Email me <span>↗</span></a>
-        <a href="https://www.linkedin.com/in/tori-sullivan-mha/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-        <a href="https://github.com/ToriSullivan-sys" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-      </div>
-    </section>
-  </main>
+  <p>If you run into something confusing or have an idea for a feature that would make mission-plus more useful for you, the project page is the place to go. You can report a problem, ask a question, or browse what other people have already discussed. Open-source projects like this one get better because people speak up.</p>
+
+  <p>You do not need to be a programmer to contribute either. Clear bug reports, thoughtful suggestions, and feedback about how the app feels in daily use are all genuinely valuable.</p>
+
+  <h2>📄 License and Credits</h2>
+
+  <p>mission-plus is released as open-source software. The full license details are available on the project page, and you are welcome to review them before or after you download the app. Thanks go to everyone who has contributed time, ideas, and code to make it better.</p>
 
   <footer>
-    <a class="wordmark" href="#home">TS<span>.</span></a>
-    <p>© <span id="year">2026</span> Tori Sullivan. Built with intention.</p>
-    <a href="#home">Back to top ↑</a>
+    <p>mission-plus — Mission Control Plus, but free and smoother. Close, minimize, and keyboard-drive windows on macOS. Built with care, shared with everyone.</p>
+    <p><a href="https://github.com/emebetberhe12/mission-plus">Visit the mission-plus project page</a></p>
   </footer>
+
+</div>
 </body>
 </html>
